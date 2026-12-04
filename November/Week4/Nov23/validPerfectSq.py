@@ -19,4 +19,11 @@ obj=Solution()
 print(obj.isPerfectSquare(14))'''
 #Newton's method
 # x(new)=1/2(x+(n/x))
-
+class Solution:
+    def isPerfectSquare(self, num: int) -> bool:
+        if num<2:
+            return True
+        x=num
+        while x*x>num:
+            x=(x+(num//x))//2
+        return x*x==num
