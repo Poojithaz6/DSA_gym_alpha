@@ -26,3 +26,7 @@ class Solution:
         while num*num>x:
             num=(num+(x//num))//2
         return num
+'''
+comparision:: binary search does log n but newtons loglogn
+reduces ss quadratically
+'''
