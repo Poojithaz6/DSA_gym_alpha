@@ -7,12 +7,15 @@ print(climbStair(3))
 #memoisation: having a array to store the calc values and use it: top down
 class Solution:
     def climbStairs(self, n: int) -> int:
-        if n<=1:
-            return 1
         dp=[-1]*(n+1)
-        if dp[n]!=-1:
-            return dp[n]
-        return self.climbStairs(n-1)+self.climbStairs(n-2)
+        def solve(i):
+            if i<=1:
+                return 1
+            if dp[i]!=-1:
+                return dp[i]
+            dp[i]=solve(i-1)+solve(i-2)
+            return dp[i]
+        return solve(n)
 #table method:bottom up
 class Solution:
     def climbStairs(self, n: int) -> int:
