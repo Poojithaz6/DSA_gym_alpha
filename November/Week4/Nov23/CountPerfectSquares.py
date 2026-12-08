@@ -12,3 +12,14 @@ def cps(n):
             return mid-1
     return right
 print(cps(10))
+# newton's method
+def cps2(n):
+    if n<=1:
+        return 0
+    x=n
+    while x*x>n:
+        x=(x+(n//x))//2
+    if x*x==n:
+        return x-1
+    else:
+        return x
